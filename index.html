@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Will You Be My Valentine? 💗</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Background music (muted by default, toggled via button) -->
+    <audio id="bg-music" loop>
+      <!-- Replace this src with your own romantic mp3 file path -->
+      <source src="assets/your-song.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Music toggle button -->
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
+      🎵 Music Off
+    </button>
+
+    <!-- Flash overlay for YES click -->
+    <div id="flashOverlay"></div>
+
+    <!-- Container for heart explosion on YES -->
+    <div id="heartExplosionContainer"></div>
+
+    <!-- Floating background hearts container -->
+    <div id="floatingHeartsContainer"></div>
+
+    <main class="wrapper">
+      <section class="card" id="mainCard">
+        <div class="typewriter" id="typewriter"></div>
+
+        <div class="question hidden" id="question">
+          Will you be my Valentine?
+        </div>
+
+        <div class="buttons hidden" id="buttonsRow">
+          <button id="yesBtn" class="btn yes">YES 💖</button>
+          <button id="noBtn" class="btn no">NO 💔</button>
+        </div>
+      </section>
+
+      <section class="card card-yes hidden" id="yesCard">
+        <h1 class="yes-title">I knew it 😭💗</h1>
+        <p class="yes-subtitle">
+          You just made me the happiest person alive!<br />
+          Happy Valentine’s Day, my love ❤️
+        </p>
+        <div class="personal-message" id="personalMessage">
+          This is where your personal message goes. Write from your heart – tell
+          her why she’s special, your favorite memories together, and what you
+          dream of for your future. 💌
+        </div>
+      </section>
+
+      <!-- Cute dialog for NO button messages -->
+      <div class="dialog hidden" id="dialog">
+        <div class="dialog-content">
+          <p id="dialogText"></p>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+<!--
+INSTRUCTIONS (HTML)
+===================
+- To change the main question text, edit the content of the element with id="question".
+- The personal paragraph that appears after YES is clicked is inside the div with id="personalMessage".
+- You can also edit the page <title> above.
+- Most of the messages and colors are controlled from script.js and style.css respectively.
+-->
+

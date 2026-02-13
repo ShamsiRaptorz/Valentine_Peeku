@@ -1,0 +1,427 @@
+/* ===========================
+   GLOBAL STYLES & THEME
+   =========================== */
+:root {
+  --bg-gradient-start: #ff9acb;
+  --bg-gradient-end: #ffd6f2;
+  --accent-pink: #ff6fa5;
+  --accent-pink-dark: #ff4f90;
+  --soft-white: #fff7fb;
+  --text-main: #5c104d;
+  --text-muted: #a5558c;
+  --btn-yes: #ff78b4;
+  --btn-no: #ffffff;
+  --btn-no-border: #ff78b4;
+  --shadow-soft: 0 18px 45px rgba(255, 111, 165, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top left, #ffe0f2 0, transparent 50%),
+    radial-gradient(circle at bottom right, #ffd1ec 0, transparent 50%),
+    linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+.wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* Soft blur glassmorphism card */
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  padding: 2.8rem 2.4rem 2.4rem;
+  border-radius: 26px;
+  background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.85),
+      rgba(255, 228, 244, 0.95)
+    );
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  text-align: center;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.card-yes {
+  padding-top: 3.2rem;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(18px) scale(0.97);
+}
+
+.card:not(.hidden) {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.typewriter {
+  min-height: 6em;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-main);
+  text-align: left;
+  max-width: 95%;
+  margin: 0 auto 1.8rem;
+}
+
+.typewriter::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  margin-left: 3px;
+  border-radius: 999px;
+  background: var(--accent-pink);
+  animation: caretBlink 0.8s steps(2, start) infinite;
+}
+
+@keyframes caretBlink {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.question {
+  font-family: "Sacramento", cursive;
+  font-size: clamp(2.7rem, 5vw, 3.4rem);
+  color: var(--accent-pink-dark);
+  margin-bottom: 1.4rem;
+  text-shadow: 0 8px 16px rgba(255, 79, 144, 0.45);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.question.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.buttons {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  position: relative;
+}
+
+.buttons.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.btn {
+  --btn-scale: 1;
+  position: relative;
+  min-width: 130px;
+  padding: 0.8rem 1.9rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease,
+    background 0.22s ease, color 0.22s ease;
+  transform: translateY(0) scale(var(--btn-scale));
+}
+
+.btn:hover {
+  transform: translateY(-4px) scale(calc(var(--btn-scale) * 1.05));
+  box-shadow: 0 12px 28px rgba(255, 111, 165, 0.45);
+}
+
+.btn:active {
+  transform: translateY(0) scale(calc(var(--btn-scale) * 0.98));
+  box-shadow: 0 6px 18px rgba(255, 111, 165, 0.3);
+}
+
+.btn.yes {
+  background: linear-gradient(135deg, var(--btn-yes), #ff92c4);
+  color: #fff;
+}
+
+.btn.no {
+  background: var(--btn-no);
+  color: var(--accent-pink-dark);
+  border: 2px solid var(--btn-no-border);
+}
+
+/* YES state */
+.yes-title {
+  font-family: "Sacramento", cursive;
+  font-size: clamp(3.2rem, 6vw, 3.8rem);
+  margin: 0 0 0.6rem;
+  color: var(--accent-pink-dark);
+}
+
+.yes-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-bottom: 1.8rem;
+}
+
+.personal-message {
+  margin: 0 auto;
+  max-width: 90%;
+  padding: 1.4rem 1.6rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-main);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  border: 1px dashed rgba(255, 111, 165, 0.5);
+}
+
+/* Music toggle button */
+.music-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-muted);
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(255, 111, 165, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 5;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.music-toggle:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(255, 111, 165, 0.45);
+}
+
+/* Flash overlay on YES */
+#flashOverlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #ffe5f4 0, #ffb4d8 40%, #ff8fc5 60%, transparent 80%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+#flashOverlay.flash {
+  animation: softFlash 0.6s ease-out forwards;
+}
+
+@keyframes softFlash {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Heart explosion container */
+#heartExplosionContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.heart-explosion-heart {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 16px;
+  background: var(--accent-pink);
+  transform: translate(-50%, -50%);
+  clip-path: path(
+    "M8.99999 15.0541L8.21249 14.3479C3.92499 10.4739 0.999985 7.82452 0.999985 4.62452C0.999985 2.37452 2.69998 0.674515 4.94998 0.674515C6.27498 0.674515 7.54749 1.29614 8.29999 2.27927C9.05249 1.29614 10.325 0.674515 11.65 0.674515C13.9 0.674515 15.6 2.37452 15.6 4.62452C15.6 7.82452 12.675 10.4739 8.38749 14.3604L8.99999 15.0541Z"
+  );
+  opacity: 0;
+  animation: heartExplode 0.9s ease-out forwards;
+}
+
+@keyframes heartExplode {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* Floating background hearts */
+#floatingHeartsContainer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-heart {
+  position: absolute;
+  width: 14px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  clip-path: path(
+    "M8.99999 15.0541L8.21249 14.3479C3.92499 10.4739 0.999985 7.82452 0.999985 4.62452C0.999985 2.37452 2.69998 0.674515 4.94998 0.674515C6.27498 0.674515 7.54749 1.29614 8.29999 2.27927C9.05249 1.29614 10.325 0.674515 11.65 0.674515C13.9 0.674515 15.6 2.37452 15.6 4.62452C15.6 7.82452 12.675 10.4739 8.38749 14.3604L8.99999 15.0541Z"
+  );
+  opacity: 0;
+  animation: floatUp 10s linear forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(20vh) scale(0.7);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-120vh) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Dialog for NO button messages */
+.dialog {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.dialog.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dialog::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 189, 224, 0.25), rgba(0, 0, 0, 0.3));
+}
+
+.dialog-content {
+  position: relative;
+  padding: 1.2rem 1.6rem;
+  border-radius: 18px;
+  background: rgba(255, 252, 255, 0.98);
+  color: var(--text-main);
+  min-width: 230px;
+  max-width: 320px;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.32s ease-out;
+}
+
+.dialog-content p {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+@keyframes popIn {
+  0% {
+    transform: translateY(16px) scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .card {
+    padding: 2.1rem 1.5rem 2rem;
+  }
+
+  .typewriter {
+    font-size: 1rem;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .music-toggle {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+/* 
+INSTRUCTIONS (CSS)
+==================
+- Main colors and theme:
+  * Change the primary pinks and background gradient in the :root section at the top
+    (variables like --bg-gradient-start, --bg-gradient-end, --accent-pink, etc.).
+- Button colors:
+  * YES button uses --btn-yes.
+  * NO button colors & border use --btn-no and --btn-no-border.
+- Animations:
+  * Background floating hearts: keyframes `floatUp`.
+  * Screen flash on YES: keyframes `softFlash`.
+  * Heart explosion hearts: keyframes `heartExplode`.
+- If you want a calmer look, you can slightly reduce box-shadow blur and opacity in
+  the variables --shadow-soft or comment out the heart animations.
+*/
+
